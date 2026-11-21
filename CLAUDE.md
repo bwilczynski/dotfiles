@@ -55,7 +55,7 @@ stow -D ghostty                       # uninstall a package
 - **`mise`** — `.config/mise/config.toml`, the global tool list: the coding
   agents (Claude Code, Codex, opencode), the language runtimes (Node, Python,
   Go), and CLIs installed from registries or release binaries (`gh`, prettier,
-  the Bitwarden CLI, logcli, hunk, hlctl, and my unifictl, synoctl and tdo). Cross-platform;
+  logcli, hunk, hlctl, and my unifictl, synoctl and tdo). Cross-platform;
   `zsh/.zshrc` activates mise when the binary is present, and Omarchy activates
   it itself
 - **`omarchy`** — Hyprland and Omarchy overrides, a delta copy of Omarchy's Ghostty config (CSI-u for the hjkl pane chords), an fcitx5 `keyboard.conf` that frees Ctrl+Alt+H/J for them, plus `.XCompose`, and `.local/bin/omarchy-no-hibernate` and `.local/bin/omarchy-nuphy-udev` (both run by hand), and the markdownlint rules and plugin spec dropped into Omarchy's `~/.config/nvim` as repo-internal symlinks into the `nvim` package; Linux
