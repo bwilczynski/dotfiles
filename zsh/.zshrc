@@ -61,6 +61,12 @@ if command -v yazi >/dev/null 2>&1; then
   }
 fi
 
+# Rex supports the kitty graphics protocol, but snacks.nvim only detects it by
+# terminal name; tell snacks.image to treat Rex like Ghostty.
+if [ "$TERM_PROGRAM" = "rex" ]; then
+  export SNACKS_GHOSTTY=1
+fi
+
 [ -f ~/.zshrc.custom ] && source ~/.zshrc.custom
 
 if command -v starship >/dev/null 2>&1; then
