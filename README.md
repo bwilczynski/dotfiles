@@ -18,6 +18,7 @@ stow package per tool, so each machine installs only what it needs.
 | `herdr`    | `.config/herdr/config.toml`                            | both     |
 | `herdr-core` | `.config/herdr-core/templates/` (`hc` agent templates) | both   |
 | `bat`      | `.config/bat/config`                                   | macOS    |
+| `rex`      | `.config/rex/init.lua` (Rex key bindings)              | macOS    |
 | `claude`   | `.claude/` settings and instructions                   | both     |
 | `codex`    | `.codex/AGENTS.md` (agent instructions)                | both     |
 | `mise`     | `.config/mise/config.toml` (global tool list)          | both     |
@@ -92,7 +93,7 @@ target is `$HOME` and no `-t` flag is needed:
 stow git zsh tmux nvim starship            # minimal / remote box
 stow git zsh tmux nvim ghostty starship jj \
      herdr bat synoctl unifictl            # full macOS workstation, plus:
-stow --no-folding claude codex mise herdr-core theme macos twydo  # directories shared with other writers
+stow --no-folding claude codex mise herdr-core theme macos twydo rex  # directories shared with other writers
 ```
 
 Preview before committing to it with `stow -n -v <package>`, and remove a
@@ -237,8 +238,8 @@ fresh machine that makes `~/.config` itself a symlink into this repo, and every
 file Omarchy writes there afterwards (`omarchy/shell.json`, the active theme
 symlink, `current/`) lands in `git status`. Most macOS packages do not need the
 flag because each of them owns its directory outright; the exceptions are the
-ones that share a directory with another writer: `claude`, `codex`, `mise`, and
-`herdr-core`, whose tools write there; `theme`, which places files in `~/.claude/themes` and
+ones that share a directory with another writer: `claude`, `codex`, `mise`,
+`herdr-core`, and `rex`, whose tools write there; `theme`, which places files in `~/.claude/themes` and
 `~/.local/bin`; and `macos`, whose LaunchAgent sits in `~/Library/LaunchAgents`
 beside other apps' agents.
 

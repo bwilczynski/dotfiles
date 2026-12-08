@@ -15,6 +15,7 @@ stow git zsh tmux nvim starship       # install a subset (macOS)
 stow --no-folding theme               # macOS: palettes, plus Claude Code's theme in ~/.claude
 stow --no-folding claude codex mise herdr-core # cross-platform: agent settings and instructions, tool versions, hc templates
 stow --no-folding macos               # macOS: its LaunchAgent shares ~/Library/LaunchAgents
+stow --no-folding rex                 # macOS: Rex writes its own files into ~/.config/rex
 stow --no-folding git zsh claude codex mise tmux herdr herdr-core synoctl unifictl twydo omarchy # everything that applies on Omarchy
 stow -n -v nvim                       # dry run
 stow -D ghostty                       # uninstall a package
@@ -33,6 +34,10 @@ stow -D ghostty                       # uninstall a package
 - **`synoctl`** — `.config/synoctl/config.toml`: NAS host and user; the password comes from `pass` via `password_command`, so nothing secret is tracked; cross-platform
 - **`unifictl`** — `.config/unifictl/config.toml`: controller host and site; the API key comes from `pass` via `api_key_command`; cross-platform
 - **`twydo`** — `.config/twydo/config.toml`: `tdo`'s real setup, a vdir under `~/.local/share/twydo/vdir` in `verified` write mode, syncing with the production CalDAV account; the password comes from `pass` via `password_command`. `tdo` generates the vdirsyncer config itself and its daemon syncs in the background, so the package tracks no vdirsyncer config or timer; `tdo daemon install` writes the login unit, untracked. Testing uses a separate config (`XDG_CONFIG_HOME` set for `tdo` only), so the two never share a vdir or state; cross-platform
+- **`rex`** — `.config/rex/init.lua`, the Rex terminal's config: Rex's default Mac
+  shortcuts stay in force and the file only adds bindings with `rex.bind`
+  (cmd+alt+hjkl to focus panes); `rex config reload` applies edits. macOS only:
+  the bindings are written for the Mac's cmd key and the Rex Mac app's defaults
 - **`bat`** — `.config/bat/config`; `--theme=ansi`, so it follows the terminal's palette
 - **`claude`** — `.claude/settings.json` and a `CLAUDE.md` symlink into the
   `agents` package; no theme file, so it is cross-platform. `settings.json`
@@ -105,7 +110,7 @@ stowed anywhere.
   `claude/.claude/settings.json`.
 - **Machine-local settings go in an untracked tail file**, sourced or included last so it wins: `zsh/.zshrc` sources `~/.zshrc.custom`, `git/.gitconfig` includes `~/.gitconfig.local`. Absolute paths and credentials belong there, never in a tracked file.
 - Files outside `$HOME` cannot be stowed. Install them from a hand-run script in the owning package, as `macos/.config/macos/defaults.sh`, `omarchy/.local/bin/omarchy-no-hibernate`, and `omarchy/.local/bin/omarchy-nuphy-udev` do.
-- **Always stow the Linux packages with `--no-folding`.** Stow links a whole directory when the target does not exist, so on a fresh machine `stow omarchy` would make `~/.config` itself a symlink into this repo and pull Omarchy's own runtime state into `git status`. Folding is safe only where the repo owns the entire directory, which is true of every macOS package except `claude`, `codex`, `mise`, `herdr-core`, `theme`, and `macos` — Claude Code, Codex, mise, and `hc` write into `~/.claude`, `~/.codex`, `~/.config/mise`, and `~/.config/herdr-core`, `theme` places files in `~/.claude/themes` and `~/.local/bin`, and `macos` places its LaunchAgent in `~/Library/LaunchAgents` beside other apps' agents, so those six want `--no-folding` on macOS as well — and of none of the Linux ones.
+- **Always stow the Linux packages with `--no-folding`.** Stow links a whole directory when the target does not exist, so on a fresh machine `stow omarchy` would make `~/.config` itself a symlink into this repo and pull Omarchy's own runtime state into `git status`. Folding is safe only where the repo owns the entire directory, which is true of every macOS package except `claude`, `codex`, `mise`, `herdr-core`, `rex`, `theme`, and `macos` — Claude Code, Codex, mise, `hc`, and Rex write into `~/.claude`, `~/.codex`, `~/.config/mise`, `~/.config/herdr-core`, and `~/.config/rex`, `theme` places files in `~/.claude/themes` and `~/.local/bin`, and `macos` places its LaunchAgent in `~/Library/LaunchAgents` beside other apps' agents, so those seven want `--no-folding` on macOS as well — and of none of the Linux ones.
 - **Arch packages Omarchy does not ship go in `Pacfile`**, one per line with a
   comment saying why, installed with `omarchy pkg add`. It is the Linux
   counterpart of the Brewfiles and follows the same delta rule as the `omarchy`
