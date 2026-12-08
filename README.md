@@ -274,7 +274,6 @@ everything else:
 - `.config/hypr/input.lua` — Polish programmer layout, with Polish letters on
   AltGr. It repeats `kb_options` because the override replaces Omarchy's
   defaults wholesale rather than merging with them.
-- `.config/hypr/monitors.lua` — monitor scale pinned to 1.6 instead of `auto`.
 - `.config/hypr/bindings.lua` — vim-style window focus on Super+Shift+hjkl and
   swap on Super+Shift+Alt+hjkl, alongside Omarchy's arrow-key bindings. The
   Shift layer leaves Omarchy's Super+J/K/L bindings intact.
