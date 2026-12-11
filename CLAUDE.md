@@ -36,7 +36,7 @@ stow -D ghostty                       # uninstall a package
 - **`twydo`** — `.config/twydo/config.toml`: `tdo`'s real setup, a vdir under `~/.local/share/twydo/vdir` in `verified` write mode, syncing with the production CalDAV account; the password comes from `pass` via `password_command`. `tdo` generates the vdirsyncer config itself and its daemon syncs in the background, so the package tracks no vdirsyncer config or timer; `tdo daemon install` writes the login unit, untracked. Testing uses a separate config (`XDG_CONFIG_HOME` set for `tdo` only), so the two never share a vdir or state; cross-platform
 - **`rex`** — `.config/rex/init.lua`, the Rex terminal's config: Rex's default Mac
   shortcuts stay in force and the file only adds bindings with `rex.bind`
-  (cmd+alt+hjkl to focus panes); `rex config reload` applies edits. macOS only:
+  (cmd+alt+hjkl to focus panes, cmd+alt+shift+hjkl to move them); `rex config reload` applies edits. macOS only:
   the bindings are written for the Mac's cmd key and the Rex Mac app's defaults
 - **`bat`** — `.config/bat/config`; `--theme=ansi`, so it follows the terminal's palette
 - **`claude`** — `.claude/settings.json` and a `CLAUDE.md` symlink into the
