@@ -6,6 +6,7 @@
 
 vdir = "~/.local/share/twydo/vdir-new"
 state_dir = "~/.local/state/twydo-new"
+default_list = "home_todo"
 
 [storage]
 format = "new"
