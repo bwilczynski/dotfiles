@@ -1,0 +1,22 @@
+#!/usr/bin/osascript -l JavaScript
+
+ObjC.import('AppKit');
+
+function run() {
+    const data = $.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile;
+    const item = $.NSPasteboardItem.alloc.init;
+
+    // Publish the text and both markers in one item so a clipboard manager
+    // never sees the password as an unmarked copy.
+    if (!item.setDataForType(data, $.NSPasteboardTypeString) ||
+        !item.setDataForType($.NSData.data, 'org.nspasteboard.ConcealedType') ||
+        !item.setDataForType($.NSData.data, 'org.nspasteboard.TransientType')) {
+        throw new Error('Could not prepare concealed clipboard item');
+    }
+
+    const pasteboard = $.NSPasteboard.generalPasteboard;
+    pasteboard.clearContents;
+    if (!pasteboard.writeObjects($.NSArray.arrayWithObject(item))) {
+        throw new Error('Could not write concealed clipboard item');
+    }
+}

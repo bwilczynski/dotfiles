@@ -290,6 +290,14 @@ In Raycast Settings → Script Commands, add `~/.config/macos/raycast` as a
 script directory. Record Hyper + T for `tdo` to open Twydo in a dedicated
 Ghostty window.
 
+### Password clipboard history
+
+With the `macos` and `zsh` packages stowed, `pass` in interactive zsh uses a
+private `pbcopy` helper that marks copied passwords as concealed and transient.
+Raycast skips these clipboard entries, while `pass` retains its usual
+clipboard timeout and restoration behavior. Normal clipboard copies use the
+system `pbcopy`.
+
 ## Omarchy
 
 The `omarchy` package tracks only the files that differ from the templates

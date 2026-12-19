@@ -21,6 +21,18 @@ export LANG=en_US.UTF-8
 # when gpg's stdin is a pipe. zsh's $TTY saves forking tty(1).
 export GPG_TTY=$TTY
 
+# Scope the concealed clipboard writer to pass, including its timed restore.
+if [[ "$OSTYPE" == darwin* && -d "$HOME/.config/macos" ]]; then
+  function pass() {
+    local clipboard_dir="$HOME/.config/macos/pass-bin"
+    if [[ ! -x "$clipboard_dir/pbcopy" ]]; then
+      print -u2 'pass: concealed clipboard helper is unavailable'
+      return 1
+    fi
+    PATH="$clipboard_dir:$PATH" command pass "$@"
+  }
+fi
+
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
 fi
