@@ -4,6 +4,7 @@
 # External keyboards are deliberately excluded: they are remapped in firmware,
 # and `hidutil --set` replaces a device's entire UserKeyMapping, so touching
 # them here would revert the firmware layout.
+# Raycast handles Caps Lock as Escape on tap and Hyper when held.
 #
 # The matcher selects Apple Silicon's built-in keyboard by its SPI transport
 # (externals arrive over USB or Bluetooth) restricted to keyboard usage
@@ -18,8 +19,6 @@ set -euo pipefail
 MATCHING='{"Transport":"SPI","PrimaryUsagePage":1,"PrimaryUsage":6}'
 
 # HID usage codes (0x700000000 + usage id), as decimal — hidutil wants numbers.
-CAPS_LOCK=30064771129    # 0x700000039
-ESCAPE=30064771113       # 0x700000029
 RIGHT_COMMAND=30064771303 # 0x7000000E7
 RIGHT_OPTION=30064771302  # 0x7000000E6
 
@@ -27,7 +26,6 @@ RIGHT_OPTION=30064771302  # 0x7000000E6
 # array, so a second call would silently drop the first one's mappings.
 install() {
   hidutil property --matching "$MATCHING" --set "{\"UserKeyMapping\":[
-    {\"HIDKeyboardModifierMappingSrc\":$CAPS_LOCK,\"HIDKeyboardModifierMappingDst\":$ESCAPE},
     {\"HIDKeyboardModifierMappingSrc\":$RIGHT_COMMAND,\"HIDKeyboardModifierMappingDst\":$RIGHT_OPTION}
   ]}" >/dev/null
 }

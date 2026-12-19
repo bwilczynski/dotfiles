@@ -51,7 +51,7 @@ stow -D ghostty                       # uninstall a package
   `ghostty.conf`, `neovim.lua`, `claude.json`) plus a tracked `current` symlink,
   `.claude/themes/omarchy.json`, Claude Code's theme, and `.local/bin/theme-set`,
   which repoints `current` inside the repo; macOS only
-- **`macos`** — `.config/macos/defaults.sh` (system preferences, run by hand) and `keyremap.sh` (Caps Lock → Escape, Right Command → Right Option, built-in keyboard only), kept applied by the `com.bwilczynski.keyremap` LaunchAgent that this package installs
+- **`macos`** — `.config/macos/defaults.sh` (system preferences, run by hand) and `keyremap.sh` (Right Command → Right Option, built-in keyboard only), kept applied by the `com.bwilczynski.keyremap` LaunchAgent that this package installs. Raycast handles Caps Lock as Escape on tap and Hyper when held.
 - **`git`** — `.gitconfig`: commit identity and aliases, plus a trailing include of
   `~/.gitconfig.local` for machine-specific settings (untracked, wins over the
   tracked values, absence is not an error); and `.config/git/ignore`, the global
