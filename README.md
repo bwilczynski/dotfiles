@@ -275,7 +275,8 @@ record the app shortcuts. Record the window commands under Window Management.
 
 | Hyper + | Action |
 | --- | --- |
-| Enter | Open or focus Ghostty |
+| Enter | Open or focus Ghostty, skipping the `tdo` window (script command) |
+| T | Open or focus `tdo` in its own Ghostty window (script command) |
 | B | Open or focus Firefox |
 | E | Open or focus Finder |
 | O | Open or focus Obsidian |
@@ -287,8 +288,10 @@ record the app shortcuts. Record the window commands under Window Management.
 | M | Move to next display |
 
 In Raycast Settings → Script Commands, add `~/.config/macos/raycast` as a
-script directory. Record Hyper + T for `tdo` to open Twydo in a dedicated
-Ghostty window.
+script directory. Record Hyper + T for `tdo` and Hyper + Enter for `Terminal`.
+Leave Ghostty itself without a hotkey under Applications: that one focuses
+whichever Ghostty window was last used, including `tdo`. macOS asks once to let
+Raycast control Ghostty; allow it.
 
 ### Password clipboard history
 
