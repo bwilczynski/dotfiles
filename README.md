@@ -265,13 +265,13 @@ after stowing the `macos` package. `keyremap.sh` is run for you: the package
 also installs the `com.bwilczynski.keyremap` LaunchAgent, which runs it at every
 login so the remapping survives reboots.
 
-Raycast handles Caps Lock for window management and app shortcuts. In Raycast
-Settings → Keyboard → Hyper Key, select Caps Lock, enable Include Shift,
-and set Quick Press to Trigger Escape. External keyboards should send the
-original Caps Lock keycode so the same shortcuts work on both keyboards.
+Raycast handles Caps Lock for app shortcuts. In Raycast Settings → Keyboard →
+Hyper Key, select Caps Lock, enable Include Shift, and set Quick Press to
+Trigger Escape. External keyboards should send the original Caps Lock keycode so
+the same shortcuts work on both keyboards.
 
 In Raycast's Applications settings, set Hotkey Action to Always Show and
-record the app shortcuts. Record the window commands under Window Management.
+record the app shortcuts.
 
 | Hyper + | Action |
 | --- | --- |
@@ -281,17 +281,25 @@ record the app shortcuts. Record the window commands under Window Management.
 | E | Open or focus Finder |
 | O | Open or focus Obsidian |
 | S | Open or focus Slack |
-| Left / Right | Left / right half |
-| Up / Down | Top / bottom half |
-| F | Maximize |
-| C | Center |
-| M | Move to next display |
 
 In Raycast Settings → Script Commands, add `~/.config/macos/raycast` as a
 script directory. Record Hyper + T for `tdo` and Hyper + Enter for `Terminal`.
 Leave Ghostty itself without a hotkey under Applications: that one focuses
 whichever Ghostty window was last used, including `tdo`. macOS asks once to let
 Raycast control Ghostty; allow it.
+
+### Window tiling
+
+macOS tiles windows itself. `defaults.sh` sets these shortcuts, listed in
+System Settings → Keyboard → Keyboard Shortcuts → Windows:
+
+| Ctrl+Option + | Action |
+| --- | --- |
+| Left / Right | Left / right half |
+| Up / Down | Top / bottom half |
+| Return | Fill |
+
+Remove any Raycast hotkeys for its Window Management commands.
 
 ### Password clipboard history
 
