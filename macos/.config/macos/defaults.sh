@@ -25,10 +25,17 @@ HOTKEY_DESKTOP_4=121
 HOTKEY_DESKTOP_5=122
 HOTKEY_SPACE_LEFT=79
 HOTKEY_SPACE_RIGHT=81
+HOTKEY_FILL=237
+HOTKEY_TILE_LEFT=240
+HOTKEY_TILE_RIGHT=241
+HOTKEY_TILE_TOP=242
+HOTKEY_TILE_BOTTOM=243
 
 # Modifier bitmask as stored in symbolic hotkey parameters.
 CONTROL=262144
 CONTROL_FN=8650752
+CONTROL_OPTION=786432
+CONTROL_OPTION_FN=9175040 # arrow keys always carry the fn bit
 
 # set_hotkey <id> <enabled> <ascii> <keycode> <modifiers>
 # Parameters are [ascii character, virtual keycode, modifier mask]; 65535 means
@@ -70,6 +77,14 @@ set_hotkey "$HOTKEY_DESKTOP_5" true 53 23 "$CONTROL"
 # Ctrl+Shift+arrow variants (80/82) are left alone.
 set_hotkey "$HOTKEY_SPACE_LEFT" false 65535 123 "$CONTROL_FN"
 set_hotkey "$HOTKEY_SPACE_RIGHT" false 65535 124 "$CONTROL_FN"
+
+# Native window tiling: Ctrl+Option+arrow for halves, Ctrl+Option+Return to
+# fill. The stock shortcuts need fn, which external keyboards may not send.
+set_hotkey "$HOTKEY_TILE_LEFT" true 65535 123 "$CONTROL_OPTION_FN"
+set_hotkey "$HOTKEY_TILE_RIGHT" true 65535 124 "$CONTROL_OPTION_FN"
+set_hotkey "$HOTKEY_TILE_TOP" true 65535 126 "$CONTROL_OPTION_FN"
+set_hotkey "$HOTKEY_TILE_BOTTOM" true 65535 125 "$CONTROL_OPTION_FN"
+set_hotkey "$HOTKEY_FILL" true 65535 36 "$CONTROL_OPTION"
 
 ### Trackpad and mouse
 
