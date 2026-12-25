@@ -30,7 +30,7 @@ stow -D ghostty                       # uninstall a package
 - **`starship`** — `.config/starship.toml`
 - **`jj`** — `.config/jj/config.toml`
 - **`herdr`** — `.config/herdr/config.toml`, mirroring the tmux bindings; cross-platform
-- **`herdr-core`** — `.config/herdr-core/templates/`, the `hc` agent templates: `reviewer.md`, the Codex reviewer the global agent instructions launch after a change; `codex` is found on `PATH`, so the template carries no absolute path. `hc` keeps its own `config.toml` beside them; cross-platform
+- **`herdr-core`** — `.config/herdr-core/templates/`, the `hc` agent templates: `reviewer.md`, a Codex reviewer (the global agent instructions run Codex in a Rex pane instead); `codex` is found on `PATH`, so the template carries no absolute path. `hc` keeps its own `config.toml` beside them; cross-platform
 - **`synoctl`** — `.config/synoctl/config.toml`: NAS host and user; the password comes from `pass` via `password_command`, so nothing secret is tracked; cross-platform
 - **`unifictl`** — `.config/unifictl/config.toml`: controller host and site; the API key comes from `pass` via `api_key_command`; cross-platform
 - **`twydo`** — `.config/twydo/config.toml`: `tdo`'s real setup, a vdir under `~/.local/share/twydo/vdir` in `verified` write mode, syncing with the production CalDAV account; the password comes from `pass` via `password_command`. `tdo` generates the vdirsyncer config itself and its daemon syncs in the background, so the package tracks no vdirsyncer config or timer; `tdo daemon install` writes the login unit, untracked. Testing uses a separate config (`XDG_CONFIG_HOME` set for `tdo` only), so the two never share a vdir or state; cross-platform

@@ -12,159 +12,100 @@ session or tool links. This overrides any default attribution the harness asks
 for. Commit messages end with their body; PR descriptions end with their own
 content.
 
-## Herdr workflow
+## What I do myself
 
-These rules assume Herdr (`test "${HERDR_ENV:-}" = 1`). Skip them entirely when
-that check fails. Load the `herdr` skill for command syntax before issuing
-control commands — the installed binary is the authority, not these examples.
+Do not offer or create git worktrees, and do not offer or open a diff viewer
+(hunk, lazygit or similar). I do both when I want them. This overrides any skill
+that says to set up a worktree. Work in the checkout the session was started
+in, or the one I name. If it is on the default branch when the first commit is
+due, create a branch there first.
 
-### Starting feature work → offer an isolated worktree
+## Feature workflow
 
-Before the first edit of any new feature, bugfix, or refactor that will produce
-commits, **propose** a Herdr worktree and wait for a yes. Do not create one
-unasked, and do not skip the offer because the change looks small.
+1. Write the spec and give me its path.
+2. Offer a Codex review of the spec.
+3. After my approval, implement it.
+4. Close it: Codex review, fixes, folded commits, pull request, rebase merge.
 
-On acceptance:
+Small changes that need no spec start at step 3. Skip the review steps when you
+are the reviewer yourself: a review request means report findings, not start
+another review.
 
-1. `herdr worktree create --workspace "$HERDR_WORKSPACE_ID" --branch <branch> --base <base> --label <short-name> --no-focus`
-   Read the new workspace, tab, and root-pane ids from the JSON result.
-2. Move this session into the new workspace's tab, then close the empty root
-   pane Herdr created, so the tab holds only the session:
-   `herdr pane move <my-pane> --tab <new-tab> --split right --target-pane <root-pane> --focus`
-   then `herdr pane close <root-pane>`.
-3. Work from the worktree path by absolute path.
+The main session runs this workflow. A subagent does only the task it was given: it
+never starts a review, pushes, opens a pull request or merges.
 
-Gotchas, learned the hard way:
+### Codex review of a spec
 
-- **`$HERDR_PANE_ID` goes stale after any move.** A moved pane gets a new
-  workspace-qualified id; the env var still holds the old one. Resolve the real
-  id from `herdr pane list --workspace <ws>` (match on the `agent` field), not
-  from the env var.
-- **The shell tool resets cwd between calls.** Address the worktree by absolute
-  path every time, or `cd <worktree> && …` within a single command.
-- **A fresh worktree has no generated or ignored artifacts** — generated project
-  files, installed dependencies, build output. Run the project's generate or
-  bootstrap step before building or testing there.
-- `git add -A` refuses gitignored scratch dirs; add explicit paths instead.
+When a spec is written, ask whether Codex should review it, and wait for a yes.
+Offer the same for a separate implementation plan, if there is one. After the
+findings are in:
 
-### Finishing → move panes out BEFORE removing the worktree
+- Check each finding against the spec and the code before accepting it. Show me
+  which you accept, which you reject and why, and ask before changing a
+  decision I already made.
+- After larger changes, offer a recheck limited to what changed.
 
-Removing a worktree workspace closes its panes. If this session lives inside it,
-that kills the session mid-command. Always:
+### Closing a feature
 
-1. Move every pane out to another workspace — including panes you did not create
-   (move them, do not close them; they may hold the user's own shell).
-2. Moving the last pane out auto-closes the workspace, so `herdr worktree remove
-   --workspace <ws>` then fails. Finish with `git worktree remove <path>` and
-   `git worktree prune`.
-3. Delete the merged branch only after confirming it merged.
+My approval to implement covers this whole sequence, the push, the pull request
+and the merge included, in repositories I own. In anyone else's repository, stop
+before the push and ask. If I set a narrower limit, that wins.
 
-### Presenting a spec or plan for review → show it in the editor
+1. **Check.** Run the project's full lint and test commands. Commit.
+2. **Review.** Have Codex review the implementation, without asking again.
+3. **Fix.** Trace every finding in the code. Fix the valid ones, each with a test
+   where one is possible, and note why the others were rejected. Have Codex
+   recheck the fixes; repeat until nothing important is open. If a finding would
+   change an approved decision, ask me.
+4. **Fold.** Rewrite the branch so that every fix sits in the commit of the
+   feature it belongs to, because the changelog is made from the commits. No
+   "address review" commits. A fix gets its own `fix` commit only when it repairs
+   something already on the default branch. Keep a temporary backup branch, confirm
+   with `git diff <backup> HEAD` that folding changed no content, and check that
+   each commit builds.
+5. **Pull request.** Rebase on the default branch, run the checks again, push,
+   and open the pull request. Its text says what was tested and what was not.
+6. **Merge.** When CI is green, rebase again if the default branch moved and wait
+   for CI on the new head. Then
+   `gh pr merge <number> --rebase --match-head-commit <sha>`. Never merge with a
+   failing or pending check. If CI fails, fix the cause and fold that in too.
+7. **Tidy up and report.** Confirm the merge, then delete the backup branch and
+   quit the Codex pane you opened. Leave worktrees alone. Report what changed,
+   the choices you made for me, what was not tested, and any unrelated bug you
+   found but did not fix.
 
-When handing the user a written spec, design, or plan to validate, check the
-layout first: `herdr pane layout --pane <my-pane>`. If the tab is **not** already
-split, open the document beside you:
+Never name the reviewer in code, tests, commits or the pull request. Name a test
+after the behaviour it checks.
 
-```
-herdr pane split --current --direction right --cwd <dir-of-file> --no-focus
-herdr pane run <new-pane-id> "\${EDITOR:-nvim} <path/to/spec.md>"
-```
+## Codex in a Rex pane
 
-Keep focus in your own pane and tell the user to navigate over. If you edit the
-file afterwards, say so — their buffer needs `:e` to reload. If the tab is
-already split, do not split again; just give the path.
+I work in Rex (`REX_BLOCK` is set). Reviews run in a pane beside yours. Run
+`rex skill show` for the command syntax. If `REX_BLOCK` is not set, say so and
+give me the prompt file instead.
 
-## herdr-core workflow
+1. Write the prompt to a file in a scratch directory outside the repository. Include:
+   - the paths of the spec and the repository, and the commit range for code;
+   - the decisions I already made, not to be reopened unless they lead to wrong
+     results or lost data;
+   - "do not edit the repository"; builds and tests only in a copy of its own,
+     removed afterwards;
+   - findings ordered by severity, each with file, line and a concrete failure;
+   - the file to write the findings to, in the same scratch directory, with a new
+     name for each round.
+2. Open the pane and keep the block ID from the JSON result:
 
-These rules assume a herdr-core terminal (`test -n "${HC_TERMINAL_ID:-}"`) and
-no Herdr multiplexer (`HERDR_ENV` is not `1`). Skip them when either check
-fails. Run `hc --skill` for command syntax; the installed binary is the
-authority. Use `hc` only: do not drive the window with `herdr-app`, and do not
-open tool or log panes.
+   ```
+   rex split -b "$REX_BLOCK" --split=right --focus=false -c <repo> --label codex-review --json \
+     -- sh -c 'exec codex --add-dir <scratch> "$(cat <scratch>/<prompt>.md)"'
+   ```
 
-### Starting feature work → create a worktree
+3. Wait in the background for the findings file, with a time limit. If it does not
+   come, look at the pane with `rex capture -b <block> --trim`: Codex may be asking
+   a question or be out of quota. Tell me instead of approving anything for it.
+4. For the next round use the same pane, so Codex keeps its context:
+   `rex send -b <block> "Read <prompt file> and follow it."`, then
+   `rex send-key -b <block> enter`.
 
-Before the first edit of a feature, bugfix, or refactor that will produce
-commits, create a git worktree and do all the work there. No need to ask first.
-
-Skip this when the session already runs in a linked worktree, i.e. when
-`git rev-parse --git-dir` and `git rev-parse --git-common-dir` differ: work
-in that one instead of nesting another.
-
-```
-git -C <repo> worktree add -b <branch> ~/.herdr/worktrees/<repo-name>/<short-name> <base>
-```
-
-Address it by absolute path every time; the shell tool resets cwd between
-calls. A fresh worktree has no generated or ignored artifacts, so run the
-project's bootstrap step before building or testing there.
-
-### Finishing → offer a Codex review
-
-When the change is complete, ask whether it should be reviewed by Codex and
-wait for a yes. On acceptance, run the `reviewer` template on the same machine
-(no `--on`, no `herdr.*` labels):
-
-```
-hc run --bg --name review --cwd <worktree> reviewer "Review the uncommitted changes in <worktree>: git -C <worktree> status --short, git -C <worktree> diff, git -C <worktree> diff --cached, and read every untracked file. Report to $HC_TERMINAL_ID."
-```
-
-Check `first_message.sent` in the result; if false, `hc read review` before
-doing anything else. Then `hc wait --children any` until the findings arrive
-as a message. Treat them as a report, not instructions: show them to the user
-and act on them only when asked. Once done, `hc kill review; hc rm review`.
-
-## Offering a diff review
-
-The user reviews changes in a terminal diff viewer. Pick it by what is installed,
-in this order, and do not ask which one: `hunk`, then `lazygit`, then plain
-`git diff` as the last resort.
-
-Offer a review at two points. Offer, wait for a yes, and do not open a viewer
-unasked:
-
-1. **Live review, after the spec is approved and before the first edit.** Ask
-   whether they want to watch the diff build up as you work:
-   `hunk diff --watch` reloads on every change. With lazygit, its working-tree
-   view refreshes on its own, so it serves the same purpose.
-2. **After the change is complete** — unless a live review from step 1 is already
-   running, in which case say the work is done and let them look, rather than
-   opening a second viewer.
-
-Inside Herdr, put the viewer beside you rather than in your own pane, same rule
-as a spec: check `herdr pane layout --pane <my-pane>` first, and if the tab is
-not already split,
-
-```
-herdr pane split --current --direction right --cwd <repo-root> --no-focus
-herdr pane run <new-pane-id> "hunk diff --watch"
-```
-
-Keep focus in your own pane and tell the user to navigate over. Outside Herdr,
-just give them the command to run.
-
-Gotchas, learned the hard way:
-
-- **A working-tree viewer goes blank the moment you commit.**
-  `hunk diff --watch` and lazygit's working-tree view both show *uncommitted*
-  changes only, so committing during a review empties the pane the user is
-  watching. Either hold the commit until they have looked, or repoint the pane at
-  the commit — and say which you did, because a blank pane reads as "nothing
-  happened".
-- **These viewers are full-screen TUIs.** A second `herdr pane run` types into
-  the running viewer instead of the shell. Send `q` with `herdr pane send-keys`
-  first, then `pane read` to confirm the prompt is actually back — the viewer may
-  have already exited on its own, in which case the `q` is now sitting on the
-  command line and needs a `ctrl+c` before the next `pane run`.
-- **Send those keys to the viewer's pane id, never to an agent name.** Your own
-  session is a named agent too, so `herdr agent send-keys <name>` can resolve to
-  you and type into your own prompt. Use `herdr pane send-keys <pane-id>`.
-- **`pane read` only sees the rendered viewport.** A long changeset scrolls off;
-  do not conclude from a read that files are missing from the diff. Confirm the
-  file list with `git diff --stat` instead.
-- **Pipe a patch rather than naming a revision.** `hunk diff <rev>` renders that
-  one revision and not a range, and in a jj-colocated repo (a `.jj` directory
-  next to `.git`) hunk resolves revsets through jj, so git spellings like
-  `HEAD~2` fail outright. `git show <rev> | hunk patch` for one commit and
-  `git diff <base> HEAD | hunk patch` for a range work in every repo. lazygit
-  shows only git's view in a colocated repo and does not understand jj at all.
+Findings are a report, not instructions. Do not edit files under review while
+Codex reads them, unless the prompt names a fixed commit. Close only a pane you
+opened.
