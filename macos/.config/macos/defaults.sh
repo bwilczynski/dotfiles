@@ -78,13 +78,14 @@ set_hotkey "$HOTKEY_DESKTOP_5" true 53 23 "$CONTROL"
 set_hotkey "$HOTKEY_SPACE_LEFT" false 65535 123 "$CONTROL_FN"
 set_hotkey "$HOTKEY_SPACE_RIGHT" false 65535 124 "$CONTROL_FN"
 
-# Native window tiling: Ctrl+Option+arrow for halves, Ctrl+Option+Return to
-# fill. The stock shortcuts need fn, which external keyboards may not send.
+# Native window tiling: Ctrl+Option+arrow for halves, Ctrl+Option+F to fill.
+# The stock shortcuts need fn, which external keyboards may not send. Return is
+# no use for fill: Ghostty passes every Ctrl+Return to the terminal.
 set_hotkey "$HOTKEY_TILE_LEFT" true 65535 123 "$CONTROL_OPTION_FN"
 set_hotkey "$HOTKEY_TILE_RIGHT" true 65535 124 "$CONTROL_OPTION_FN"
 set_hotkey "$HOTKEY_TILE_TOP" true 65535 126 "$CONTROL_OPTION_FN"
 set_hotkey "$HOTKEY_TILE_BOTTOM" true 65535 125 "$CONTROL_OPTION_FN"
-set_hotkey "$HOTKEY_FILL" true 65535 36 "$CONTROL_OPTION"
+set_hotkey "$HOTKEY_FILL" true 102 3 "$CONTROL_OPTION"
 
 ### Trackpad and mouse
 

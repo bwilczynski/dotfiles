@@ -297,7 +297,7 @@ System Settings → Keyboard → Keyboard Shortcuts → Windows:
 | --- | --- |
 | Left / Right | Left / right half |
 | Up / Down | Top / bottom half |
-| Return | Fill |
+| F | Fill |
 
 Remove any Raycast hotkeys for its Window Management commands.
 
