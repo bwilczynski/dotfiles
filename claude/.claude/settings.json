@@ -1,5 +1,17 @@
 {
-  "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "obsidian@obsidian-skills": true,
     "superpowers@claude-plugins-official": true,
@@ -18,18 +30,5 @@
   "effortLevel": "medium",
   "theme": "custom:omarchy",
   "agentPushNotifEnabled": true,
-  "autoUpdates": false,
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  }
+  "autoUpdates": false
 }
